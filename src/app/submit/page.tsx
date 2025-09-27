@@ -77,10 +77,10 @@ export default function SubmitPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-            Submit MCP Entry
+            Add MCP Entry
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300">
-            Share your MCP server or client with the community
+            Discover and share MCP servers and clients with the community
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export default function SubmitPage() {
               {/* Entry Type */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                  Entry Type *
+                  What are you adding? *
                 </label>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <button
@@ -217,33 +217,36 @@ export default function SubmitPage() {
                 />
               </div>
 
-              {/* Developer Information */}
+              {/* Submitter Information */}
               <div>
-                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Developer Information</h3>
+                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Your Information (Optional)</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+                  This information helps us credit you for discovering and adding this MCP entry to our registry.
+                </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Your Name *
+                      Your Name
                     </label>
                     <input
                       type="text"
                       value={formData.developer.name}
                       onChange={(e) => handleInputChange('developer.name', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                      placeholder="John Doe"
+                      placeholder="Your name (optional)"
                     />
                   </div>
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Email *
+                      Email
                     </label>
                     <input
                       type="email"
                       value={formData.developer.email}
                       onChange={(e) => handleInputChange('developer.email', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                      placeholder="john@example.com"
+                      placeholder="your@email.com (optional)"
                     />
                   </div>
                   
@@ -256,7 +259,7 @@ export default function SubmitPage() {
                       value={formData.developer.organization}
                       onChange={(e) => handleInputChange('developer.organization', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                      placeholder="Acme Inc."
+                      placeholder="Your organization (optional)"
                     />
                   </div>
                   
@@ -269,7 +272,7 @@ export default function SubmitPage() {
                       value={formData.developer.github}
                       onChange={(e) => handleInputChange('developer.github', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                      placeholder="johndoe"
+                      placeholder="your-github-username (optional)"
                     />
                   </div>
                 </div>
@@ -277,7 +280,7 @@ export default function SubmitPage() {
 
               {/* Repository Information */}
               <div>
-                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Repository Information</h3>
+                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">MCP Entry Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -288,20 +291,23 @@ export default function SubmitPage() {
                       value={formData.repository.url}
                       onChange={(e) => handleInputChange('repository.url', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-                      placeholder="https://github.com/username/repo"
+                      placeholder="https://github.com/username/mcp-server"
                     />
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      Link to the MCP server or client repository
+                    </p>
                   </div>
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      License *
+                      License
                     </label>
                     <select
                       value={formData.repository.license}
                       onChange={(e) => handleInputChange('repository.license', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                     >
-                      <option value="">Select License</option>
+                      <option value="">Auto-detect</option>
                       <option value="MIT">MIT</option>
                       <option value="Apache-2.0">Apache 2.0</option>
                       <option value="GPL-3.0">GPL 3.0</option>
@@ -312,14 +318,14 @@ export default function SubmitPage() {
                   
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Primary Language *
+                      Primary Language
                     </label>
                     <select
                       value={formData.repository.language}
                       onChange={(e) => handleInputChange('repository.language', e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                     >
-                      <option value="">Select Language</option>
+                      <option value="">Auto-detect</option>
                       <option value="Python">Python</option>
                       <option value="TypeScript">TypeScript</option>
                       <option value="JavaScript">JavaScript</option>
@@ -532,16 +538,16 @@ export default function SubmitPage() {
                 </div>
               </div>
 
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+              <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
                 <div className="flex">
-                  <AlertCircle className="w-5 h-5 text-yellow-400 mr-3 mt-0.5" />
+                  <Check className="w-5 h-5 text-green-400 mr-3 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
-                      Review Process
+                    <h4 className="text-sm font-medium text-green-800 dark:text-green-200">
+                      Automatic Processing
                     </h4>
-                    <p className="text-sm text-yellow-700 dark:text-yellow-300 mt-1">
-                      Your submission will be reviewed by our community moderators. This process typically takes 1-3 business days. 
-                      You'll receive an email notification once your entry is approved and published.
+                    <p className="text-sm text-green-700 dark:text-green-300 mt-1">
+                      Your submission will be automatically validated and published immediately. 
+                      Our system checks repository accessibility, license information, and basic MCP compliance.
                     </p>
                   </div>
                 </div>
@@ -566,12 +572,12 @@ export default function SubmitPage() {
                 } else {
                   // Handle submission
                   console.log('Submitting:', formData);
-                  alert('Submission successful! Your entry is under review.');
+                  alert('MCP entry added successfully! It will be published immediately after validation.');
                 }
               }}
               className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
             >
-              {step === 4 ? 'Submit Entry' : 'Next'}
+              {step === 4 ? 'Add MCP Entry' : 'Next'}
             </button>
           </div>
         </div>

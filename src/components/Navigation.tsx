@@ -13,7 +13,7 @@ export default function Navigation({ className = "" }: NavigationProps) {
   const navItems = [
     { href: "/servers", label: "Servers" },
     { href: "/clients", label: "Clients" },
-    { href: "/submit", label: "Submit" },
+    { href: "/submit", label: "Add MCP" },
     { href: "/about", label: "About" },
   ];
 
